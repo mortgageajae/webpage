@@ -1,0 +1,37 @@
+<!--meta {"out": "en/calculators/mortgage-fit/index.html", "lang": "en", "path": "/en/calculators/mortgage-fit/", "title": "Mortgage Suitability Report | Mortgageajae", "description": "Enter your situation and preferences to get a draft mortgage suitability report with GDS/TDS, stress test, risks and product comparison. Built for BC.", "reviewed": "2026-12-16", "head": "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap\">\n<link rel=\"stylesheet\" href=\"/assets/css/mortgage-fit.css\">\n", "alternates": {"ko": "/kr/calculators/mortgage-fit/", "en": "/en/calculators/mortgage-fit/"}} -->
+<div id="fit">
+  <div id="fit-in"><div class="card">
+    <h1>Find the mortgage that fits you</h1>
+    <p class="d">7 short steps, about 5 minutes. Your answers are calculated in this browser only. They reach us only if you attach them to a consultation request.</p>
+    <noscript><p class="msg">Please turn on JavaScript to use this tool.</p></noscript>
+    <nav id="fit-nav" aria-label="Steps"></nav>
+    <form id="fit-form" novalidate></form>
+    <details class="re"><summary>Reopen a report with a code</summary>
+      <form id="fit-open"><textarea id="fit-code" rows="3" aria-label="Report code" placeholder="MF1;goal=purchase;..."></textarea><button>Open</button></form>
+      <p class="msg" id="fit-code-msg" role="alert"></p>
+    </details>
+  </div>
+  <section class="about">
+    <h2>What this report checks</h2>
+    <ul>
+      <li><b>Approval ratios:</b> GDS and TDS at the stress-test rate (the higher of the contract rate + 2% or 5.25%), compared with the standard 39% / 44% limits.</li>
+      <li><b>Rate increases:</b> how much the monthly payment rises if rates go up 1%, and whether that fits the range you said you can handle.</li>
+      <li><b>Income changes:</b> housing and debt costs as a share of income if income drops or a co-applicant's income stops.</li>
+      <li><b>Your style and cushion:</b> answers on income stability, spending, emergency savings and risk attitude guide fixed vs variable, term and amortization.</li>
+      <li><b>Options compared:</b> 3- and 5-year fixed, 5-year variable, 25- and 30-year amortization, by payment, 5-year interest, principal paid and flexibility.</li>
+    </ul>
+    <p>The result is a Rev. A draft for British Columbia. It is not a loan approval. At a consultation we confirm it with documents and current rates and complete the final version (Rev. 0).</p>
+  </section></div>
+  <div id="fit-out" hidden>
+    <div class="act"><button id="fit-more" type="button" aria-controls="full-report">Show full report</button><button id="fit-pdf" type="button">Save as PDF</button><button id="fit-edit" type="button">Edit answers</button><button id="fit-book" type="button">Attach and book a consultation</button></div>
+    <p class="note">The booking page shows exactly what will be attached, and you can remove it there.</p>
+    <article class="sheet" id="fit-report"></article>
+  </div>
+</div>
+<script src="/assets/js/mortgage-fit/en.js"></script>
+<script src="/assets/js/mortgage-fit/calc.js"></script>
+<script src="/assets/js/mortgage-fit/questions.js"></script>
+<script src="/assets/js/mortgage-fit/rates.js"></script>
+<script src="/assets/js/mortgage-fit/core.js"></script>
+<script src="/assets/js/mortgage-fit/report.js"></script>
+<script src="/assets/js/mortgage-fit/app.js"></script>

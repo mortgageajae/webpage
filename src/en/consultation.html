@@ -701,7 +701,7 @@
                 propertyType: formData.get('property_type') || '',
                 targetLocation: formData.get('target_location') || '',
                 meetingDateTime: meetingDateTime,
-                clientNotes: formData.get('client_notes') || '',
+                clientNotes: (formData.get('client_notes') || '') + (window.FitAttach?.text() || ''),   // 적합성 리포트 첨부 (attach.js)
                 liquidAssets: Number(formData.get('liquidAssets')) || 0,
                 budgetDetails: {
                     purchasePrice: Number(formData.get('budget_purchase_price')) || 0,
@@ -755,6 +755,7 @@
                     body: JSON.stringify(payload)
                 });
 
+                window.FitAttach?.done();
                 showSuccessCard(payload);
 
             } catch (err) {
@@ -790,4 +791,5 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     </script>
+    <script src="/assets/js/mortgage-fit/attach.js"></script>
 </div>

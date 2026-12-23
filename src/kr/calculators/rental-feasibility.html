@@ -1,0 +1,60 @@
+<!--meta {"out": "kr/calculators/rental-feasibility/index.html", "lang": "kr", "path": "/kr/calculators/rental-feasibility/", "title": "BC 렌탈 투자 타당성 계산기 (콘도·멀티유닛·신축) | 모기지아재", "description": "BC 렌탈 투자의 현금흐름, Cap rate, DSCR, 5·10년 ROI를 계산합니다. 5유닛 이상 기존 건물·신축은 컨벤셔널과 CMHC MLI Select 대출 한도·자기자본을 비교합니다.", "reviewed": "2026-12-18", "head": "<link rel=\"stylesheet\" href=\"/assets/css/rental-feasibility.css\">\n<script src=\"/assets/js/rental-feasibility/calc.js\" defer></script>\n<script src=\"/assets/js/rental-feasibility/rules.js\" defer></script>\n<script src=\"/assets/js/rental-feasibility/app.js\" defer></script>\n", "alternates": {"ko": "/kr/calculators/rental-feasibility/"}} -->
+<div id="rf">
+  <header class="hero">
+    <h1>BC 렌탈 투자 타당성 계산기</h1>
+    <p>콘도·1~4유닛 투자부터 5유닛 이상 기존 건물 매입·레노, 신축 임대 건물까지. 값을 바꾸면 결과가 바로 다시 계산됩니다. 커머셜은 은행식 컨벤셔널 대출과 CMHC MLI Select를 나란히 비교합니다.</p>
+  </header>
+  <noscript><p class="warn">이 계산기를 쓰려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+
+  <div class="tabs" role="tablist" aria-label="투자 유형">
+    <button class="tab" role="tab" id="rf-tab-res" aria-controls="rf-panel-res" aria-selected="true"><b>① 레지덴셜 렌탈</b><span>콘도·타운하우스·1~4유닛</span></button>
+    <button class="tab" role="tab" id="rf-tab-ex" aria-controls="rf-panel-ex" aria-selected="false"><b>② 기존 건물 + 레노</b><span>5유닛 이상 매입·개보수</span></button>
+    <button class="tab" role="tab" id="rf-tab-nb" aria-controls="rf-panel-nb" aria-selected="false"><b>③ 신축 임대 건물</b><span>5유닛 이상 Build-to-Rent</span></button>
+  </div>
+
+  <section id="rf-panel-res" role="tabpanel" aria-labelledby="rf-tab-res">
+    <div class="presets" id="rf-presets-res"></div>
+    <div class="grid">
+      <div class="card"><h2>입력</h2><div class="in"><form id="rf-form-res" onsubmit="return false"></form></div></div>
+      <div class="card"><h2>결과</h2><div class="in" id="rf-out-res" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section id="rf-panel-ex" role="tabpanel" aria-labelledby="rf-tab-ex" hidden>
+    <a class="guide-link" href="/kr/commercial-rental-guide/#existing"><span><b>처음이라면: 기존 임대건물 매입 실무 절차</b><br><small>매물 검토 → 실사 → 대출 → 클로징 → 레노 → MLI 리파이낸스</small></span><span class="go">절차 보기 →</span></a>
+    <div class="presets" id="rf-presets-ex"></div>
+    <div class="grid">
+      <div class="card"><h2>입력</h2><div class="in"><form id="rf-form-ex" onsubmit="return false"></form></div></div>
+      <div class="card"><h2>결과</h2><div class="in" id="rf-out-ex" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section id="rf-panel-nb" role="tabpanel" aria-labelledby="rf-tab-nb" hidden>
+    <a class="guide-link" href="/kr/commercial-rental-guide/#new"><span><b>처음이라면: 신축 임대건물 개발 실무 절차</b><br><small>토지 → 설계·인허가 → 건설 대출 → 공사 → 임대 안정화 → 텀론</small></span><span class="go">절차 보기 →</span></a>
+    <div class="presets" id="rf-presets-nb"></div>
+    <div class="grid">
+      <div class="card"><h2>입력</h2><div class="in"><form id="rf-form-nb" onsubmit="return false"></form></div></div>
+      <div class="card"><h2>결과</h2><div class="in" id="rf-out-nb" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section class="rules card"><h2>BC 투자자가 알아둘 규정</h2><div class="in">
+    <ul>
+      <li><b>다운페이:</b> 투자용(비거주) 주택은 최소 20%. 2~4유닛은 CMHC Income Property 보험(최대 LTV 80%)도 가능하고, 1유닛 콘도·단독은 보험 대상이 아닙니다.</li>
+      <li><b>스트레스 테스트:</b> Uninsured 모기지는 max(계약금리 + 2%, 5.25%)로 심사합니다 (OSFI).</li>
+      <li><b>Property Transfer Tax:</b> 첫 주택·신축 면제는 본인이 살 집에만 적용돼 투자용은 해당이 없습니다. 2025~2030년에 새로 지은 4세대 이상 임대 전용 건물을 처음 넘겨받으면 PTT가 전액 면제됩니다 (10년 임대 약정).</li>
+      <li><b>Speculation and Vacancy Tax:</b> 2026년부터 캐나다 시민·영주권자 1%, 외국인 소유주 3%. 1년 중 6개월 이상 서면 계약으로 남에게 임대하면 면제됩니다.</li>
+      <li><b>단기임대:</b> 2024년 5월부터 인구 1만 명 넘는 지역 대부분은 본인 거주 주택(+수트 1개)만 단기임대가 가능하고, 2025년 5월부터 주 정부 등록이 필수입니다. 투자용 콘도의 에어비앤비 수익은 계산에 넣지 마세요.</li>
+      <li><b>Home Flipping Tax:</b> 2025년부터 산 지 365일 안에 팔면 이익의 20%, 730일이 되면 0%로 줄어듭니다.</li>
+      <li><b>렌트 인상 상한:</b> 기존 세입자는 1년에 한 번, 2026년 2.3%, 2027년 2.2%까지. 세입자가 바뀔 때만 시장 임대료로 맞출 수 있습니다.</li>
+      <li><b>임대소득세:</b> 임대 순이익(임대료 − 이자·재산세·보험·관리비·감가상각 등)은 다른 소득과 합쳐 과세됩니다. 원금 상환분은 비용이 아닙니다. 구체적인 절세는 회계사와 상의하세요.</li>
+    </ul>
+    <p class="hint">확인한 공식 자료 (2026-12-18):</p>
+    <ul id="rf-sources" class="hint"></ul>
+  </div></section>
+
+  <div class="disc">
+    <p><b>면책 안내.</b> 이 계산기는 정보 제공과 초기 타당성 검토를 위한 추정치입니다. 실제 대출 승인, 금리, 보험료는 렌더 언더라이팅, 감정평가, CMHC 심사와 BC주 Mortgage Services Act 규정에 따라 달라질 수 있습니다. 세금·법률 자문이 아닙니다.</p>
+    <p lang="en"><b>Disclaimer.</b> This calculator provides estimates for information and preliminary feasibility review only. Actual loan approval, interest rates and insurance premiums depend on lender underwriting, appraisal, CMHC review and the BC Mortgage Services Act, and may differ. This is not tax or legal advice.</p>
+  </div>
+</div>

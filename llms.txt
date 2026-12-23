@@ -7,6 +7,7 @@
 - [Affordability & payments](https://mortgageajae.ca/kr/calculators/affordability/): GDS/TDS, stress test (greater of contract rate + 2% or 5.25%)
 - [Government benefits check](https://mortgageajae.ca/kr/calculators/government-benefits/): BC PTT exemptions, new-home GST rebate, FHSA, RRSP HBP
 - [Insured vs conventional](https://mortgageajae.ca/kr/calculators/insured-vs-conventional/)
+- [Mortgage suitability report](https://mortgageajae.ca/kr/calculators/mortgage-fit/): draft report with GDS/TDS, stress test, risks and product comparison from income, spending, cushion and risk answers; completed at a consultation
 - [Rate check](https://mortgageajae.ca/kr/calculators/rate-check/)
 - [Fixed vs variable](https://mortgageajae.ca/kr/calculators/fixed-vs-variable/)
 - [Mortgage switch analysis](https://mortgageajae.ca/kr/calculators/switch/)
