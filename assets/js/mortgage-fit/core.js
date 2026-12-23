@@ -52,7 +52,7 @@
     if (goal === 'renewal') { add(5, false, y); add(3, false, y); add(5, true, y); if (A.insnow !== 'y' && ltv <= .8 + E && y < 30) add(5, false, 30, true); }
     else if (insured && !ext30) { add(5, false, 25); add(3, false, 25); add(5, true, 25); }
     else { add(5, false, 30); add(5, false, 25); add(3, false, 30); add(5, true, 30); }
-    const bucket = o => rental ? 'Uninsurable_Rental' : buying ? (insured ? 'HighRatio_LowLTV_Owner' : G.FitRates.bucket({ ltv, price: V, am: o.am })) : goal === 'renewal' && A.insnow === 'y' ? 'HighRatio_LowLTV_Owner' : 'Uninsurable_Owner';
+    const bucket = o => rental ? 'Uninsurable_Rental' : buying ? (insured ? 'HighRatio_LowLTV_Owner' : G.FitRates.bucket({ ltv, price: V, am: o.am, fthbNew: ext30 })) : goal === 'renewal' && A.insnow === 'y' ? 'HighRatio_LowLTV_Owner' : 'Uninsurable_Owner';
     const H = { 2: 2, 4: 4 }[A.stay] || 5, tol = +A.r1 >= 1000 ? Infinity : n('r1');
 
     // 4. 감당 능력과 성향 (0 주의, 1 보통, 2 양호). 낮은 쪽을 기준으로 쓴다
@@ -83,7 +83,7 @@
         o.p = pay(o.L, o.r, o.am, o.v); o.q = Math.max(o.r + .02, .0525); o.ps = pay(o.L, o.q, o.am, o.v);
         o.gds = rental ? null : (o.ps + fixedCost) / (incQ / 12);
         o.tds = (o.ps + fixedCost + debts) / (incQ / 12);
-        o.okRatio = (o.gds === null || o.gds <= o.lim.g) && o.tds <= o.lim.t;
+        o.okRatio = (o.gds === null || o.gds <= o.lim.g + E) && o.tds <= o.lim.t + E;
       };
       ratio();
       // 표준 한도를 넘으면 넓게 보는 A 렌더 기준으로 다시 계산. GDS만 넘고 TDS가 44% 이하면 가산 금리가 없다. 지금 렌더에서 하는 갱신은 심사가 없으므로 제외
@@ -134,7 +134,7 @@
     return {
       A, m, goal, buying, rental, V, L, ltv, insured, ext30, borrowed, stops, assumed, tax, heat, strata, inc1, inc2, earn, rent, prent, incQ, incR, debts, card, payoff, lim, switchExt,
       O, best, route, badC, altOk, H, tol, lv, w, S, base, worst, two, life,
-      needFund: worst ? worst.gap * 12 : 0, old, delta: old ? best.p - old : null, maxL: Math.max(0, L * avail / best.ps),
+      needFund: worst ? worst.gap * 12 : 0, old, delta: old ? best.p - old : null, maxL: best.ps > 0 ? Math.max(0, L * avail / best.ps) : 0,
       minInc: Math.max((need + debts) / lim.t, rental ? 0 : need / lim.g) * 12,
       hasLiq: given('liq'), liq: n('liq'), runway: given('liq') ? n('liq') / base : null,
       ltvDown: best.L / (V * .85), retire: +A.age + best.am > 65,

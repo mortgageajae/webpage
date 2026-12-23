@@ -42,13 +42,13 @@
     if (r.route === 'stay') return [T('지금 렌더에서 갱신하는 조건을 먼저 확인하세요.'), T`${r.switchExt ? T('옮기려면 GDS 45%, TDS 50%까지 보는 A 렌더를 찾아야 하고, 금리가 최대 0.2%p 높을 수 있습니다.') : T('다른 렌더로 옮길 때 심사를 통과하기 어려울 수 있습니다.')} 갱신 조건으로는 ${b.n}이 ${b.ok ? T('1순위 후보입니다') : T('가장 가까운 안입니다')}.`];
     if (!b.ok) return [T`모든 조건을 만족하는 안이 아직 없습니다.`, T`가장 가까운 안은 ${b.n}이며, 걸리는 점은 '${b.why.join(', ')}'입니다.`];
     const cr = r.m('bad').some(k => k !== 'no') ? T(' 다만 연체나 체납 기록 때문에 A 렌더 승인은 신용 보고서를 봐야 알 수 있습니다.') : '';
-    return [T`1순위 후보는 ${b.n}입니다.`, (r.goal === 'renewal' ? (r.delta > 0 ? T`지금보다 월 ${$(r.delta)} 오를 수 있습니다.` : T('같은 조건의 렌더 이동도 비교할 만합니다.')) : b.ext ? T`표준 한도(39/44)는 넘지만 GDS 45%, TDS 50%까지 보는 A 렌더로 가능해 보입니다. ${b.add ? T`금리는 ${(b.add * 100).toFixed(1)}%p 높게 계산했습니다.` : T('TDS가 44% 이하라 가산 금리는 없습니다.')}` : m < .03 ? T('승인 기준은 통과하지만 여유가 적습니다.') : m < .08 ? T('승인 기준은 통과하고, 여유는 보통입니다.') : T('승인 기준을 여유 있게 통과합니다.')) + cr];
+    return [T`1순위 후보는 ${b.n}입니다.`, (r.goal === 'renewal' ? (r.delta > 0 ? T`지금보다 월 ${$(r.delta)} 오를 수 있습니다.` : T('같은 조건의 렌더 이동도 비교할 만합니다.')) : b.ext ? T`표준 한도(39/44)는 넘지만 GDS 45%, TDS 50%까지 보는 A 렌더로 가능해 보입니다. ${b.add ? T`금리는 ${(b.add * 100).toFixed(1)}%p 높게 계산했습니다.` : T('TDS가 44% 이하라 가산 금리는 없습니다.')}` : m < .03 ? T('승인 비율 기준은 통과하지만 여유가 적습니다.') : m < .08 ? T('승인 비율 기준은 통과하고, 여유는 보통입니다.') : T('승인 비율 기준을 여유 있게 통과합니다.')) + cr];
   }
 
   function checks(r) {
     const A = r.A, b = r.best, c = [];
     const need = r.goal !== 'renewal';
-    c.push([T('승인 기준'), r.route === 'fix' ? tag('no', T('미달')) : b.okRatio ? (r.badC || r.m('bad').some(k => k !== 'no') ? tag('wa', T('신용 확인')) : tag('ok', b.ext ? T('통과 (넓은 기준)') : T('통과'))) : tag(need ? 'no' : 'wa', need ? T('초과') : T('이동 때 주의')), T`${b.gds === null ? '' : T`GDS ${P(b.gds)} (한도 ${P(r.lim.g)}), `}TDS ${P(b.tds)} (한도 ${P(r.lim.t)})`]);
+    c.push([T('승인 기준'), r.route === 'fix' ? tag('no', T('미달')) : b.okRatio ? (r.badC || r.m('bad').some(k => k !== 'no') ? tag('wa', T('신용 확인')) : tag('ok', b.ext ? T('비율 기준 통과 (넓은 기준)') : T('비율 기준 통과'))) : tag(need ? 'no' : 'wa', need ? T('초과') : T('이동 때 주의')), T`${b.gds === null ? '' : T`GDS ${P(b.gds)} (한도 ${P(r.lim.g)}), `}TDS ${P(b.tds)} (한도 ${P(r.lim.t)})`]);
     if (r.delta !== null) c.push([T('이번 납입금 변화'), r.delta <= 0 ? tag('ok', T('감소')) : r.delta <= r.tol ? tag('ok', T('감당 가능')) : tag('wa', T('주의')), T`현재 ${$(r.old)}에서 ${$(b.p)}로 ${r.delta > 0 ? $(r.delta) + T(' 증가') : $(-r.delta) + T(' 감소')}`]);
     c.push([T('금리 변동'), b.up <= r.tol ? tag('ok', T('감당 가능')) : tag('wa', T('조건부')), T`${b.v ? T('금리가') : T`${b.term}년 뒤 갱신 때`} 1%p 오르면 월 ${$(b.up)} 증가. 감당 가능하다고 답한 금액은 ${r.tol === Infinity ? T('$1,000 이상') : $(r.tol)}`]);
     if (r.worst) c.push([T('소득 변동'), r.worst.ratio <= .44 ? tag('ok', T('양호')) : tag('wa', T('조건부')), T`${r.worst.n} 때 부담률 ${P(r.worst.ratio)}${r.needFund > 0 ? T`. 1년 버티려면 약 ${up100(r.needFund)} 필요` : ''}`]);
@@ -93,7 +93,12 @@
     if (r.buying) {
       const s = r.m('downsrc'); if (s.includes('gift')) add(T('증여 확인서(Gift letter)와 입금 내역'), T('증빙이 안 되면 다운페이로 인정되지 않음'));
       if (s.includes('abroad')) add(T('해외 자금 이체 기록'), T('출처 증빙과 90일 내역이 필요할 수 있음'));
-      if (s.includes('loan')) add(T('빌린 다운페이 조건'), T('렌더에 따라 허용되지 않음'));
+      if (s.includes('loan')) {
+        if (r.insured && A.status !== 'pr') add(T('빌린 다운페이: CMHC는 영주권이 없으면 허용하지 않음'), T('저축·증여 등 다른 출처가 필요할 수 있음'));
+        else add(T('빌린 다운페이 조건'), r.insured ? T('CMHC는 LTV 90% 초과, 1~2유닛, 신용 양호일 때만 허용') : T('렌더에 따라 허용되지 않음'));
+      }
+      if (!r.rental && !r.insured && r.ext30 && r.V < 1.5e6 && !G.FitRates.after2027() && r.O.some(o => o.bucket === 'Uninsurable_Owner'))
+        add(T('2027년 2월 1일 이후 펀딩 여부'), T('그 뒤 펀딩이면 첫 구매·신축은 30년 상환과 $1.5M 미만 집도 Insurable 금리가 되어 금리가 낮아질 수 있음'));
       add(T('집의 위치, 상태, 감정가'), T('감정가가 낮으면 다운페이가 더 필요'));
     } else add(T('현재 모기지 계약서'), T('만기일, 위약금, 중도상환 한도에 따라 시기가 달라짐'));
     if (A.status !== 'pr') add(T('체류 신분과 만료일'), T('구매 가능 여부와 필요한 다운페이가 달라짐'));
@@ -150,7 +155,7 @@
 
   function summary(r, meta) {
     const b = r.best, [h1, h2] = headline(r);
-    return [T`[모기지 적합성 리포트 ${meta.no} Rev. A]`, T`${{ purchase: T('구매'), renewal: T('갱신'), refinance: T('재융자') }[r.goal]} / ${OPT('use', r.A.use)} / 대출 ${$(b.L)} / LTV ${P(r.ltv)}`, T`결론: ${h1} ${h2}`, T`월 납입금 ${$(b.p)} (기준 금리 ${R2(b.r)}, ${G.FitRates.asOf} 기준), TDS ${P(b.tds)}${b.ext ? T` (넓은 기준 45/50, 금리 +${(b.add * 100).toFixed(1)}%p 반영)` : ''}`, T`프로필: 소득 안정성 ${LV[r.lv.income]}, 소비·관리 ${LV[r.lv.spend]}, 비상 여유 ${LV[r.lv.cush]}, 위험 성향 ${LV[r.lv.risk]}`, T`주요 리스크: ${risks(r).slice(0, 3).map(k => k.n).join(' / ')}`, r.A.memo ? T`메모: ${r.A.memo}` : ''].filter(Boolean).join('\n');
+    return [T`[모기지 적합성 리포트 ${meta.no} Rev. A]`, T`${{ purchase: T('구매'), renewal: T('갱신'), refinance: T('재융자') }[r.goal]} / ${OPT('use', r.A.use)} / 대출 ${$(b.L)} / LTV ${P(r.ltv)}`, T`결론: ${h1} ${h2}`, T`월 납입금 ${$(b.p)} (기준 금리 ${R2(b.r)}, ${G.FitRates.asOf} 기준), TDS ${P(b.tds)}${b.ext ? (b.add > 0 ? T` (넓은 기준 45/50, 금리 +${(b.add * 100).toFixed(1)}%p 반영)` : T(' (넓은 기준 45/50, 가산 금리 없음)')) : ''}`, T`프로필: 소득 안정성 ${LV[r.lv.income]}, 소비·관리 ${LV[r.lv.spend]}, 비상 여유 ${LV[r.lv.cush]}, 위험 성향 ${LV[r.lv.risk]}`, T`주요 리스크: ${risks(r).slice(0, 3).map(k => k.n).join(' / ')}`, r.A.memo ? T`메모: ${r.A.memo}` : ''].filter(Boolean).join('\n');
   }
   G.FitReport = { render, summary };
 })(typeof window === 'undefined' ? globalThis : window);
