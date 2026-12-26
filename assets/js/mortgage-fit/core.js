@@ -39,11 +39,17 @@
     const inc1 = A.it1 === 'none' ? 0 : n('inc1'), inc2 = +A.n > 1 && A.it2 !== 'none' ? n('inc2') : 0;
     const hasP = +A.props > 0, rent = A.use === 'owner' ? 0 : n('rent'), prent = hasP ? n('prent') : 0;
     const payoff = goal === 'refinance' && m('refiwhy').includes('debt') ? Math.min(n('card'), n('more')) : 0, card = n('card') - payoff;
-    const debts = n('loan') + card * .03 + n('support') + borrowed * .03 + (hasP ? n('pcost') : 0) + (rental ? n('myhome') : 0);
-    const incQ = inc1 + inc2 + (rent + prent) * 6, incR = inc1 + inc2 + (rent + prent) * 12;   // 승인용은 임대료 50%만
+    const pcost = hasP ? n('pcost') : 0, pNet = prent * .8 - pcost, debt0 = n('loan') + card * .03 + n('support') + borrowed * .03 + (rental ? n('myhome') : 0);
+    const debts = debt0 + Math.max(0, -pNet), debtsAll = debt0 + pcost;
+    const incM = (inc1 + inc2) / 12 + (A.use === 'suite' ? rent : 0) + Math.max(0, pNet), incQ = incM * 12, incR = inc1 + inc2 + (rent + prent) * 12;
     const badC = A.score === '599' || m('bad').includes('cp') || m('bad').includes('bk');
     const canExt = !insured && ltv <= .8 + E && !badC;
-    const fixedCost = tax / 12 + heat + strata * .5;
+    const fixedCost = tax / 12 + heat + strata * .5, rCost = tax / 12 + heat + strata;
+    // 스트레스 납입금 ps에서 GDS/TDS
+    const qual = ps => {
+      const net = rental ? rent * .8 - ps - rCost : 0, inc = incM + Math.max(0, net), dv = x => inc > 0 ? x / inc : Infinity;
+      return rental ? { gds: null, tds: dv(debts + Math.max(0, -net)) } : { gds: dv(ps + fixedCost), tds: dv(ps + fixedCost + debts) };
+    };
 
     // 3. 대안
     let y = 25;
@@ -81,8 +87,7 @@
       o.premRate = pr; o.prem = L * pr; o.L = L + o.prem; o.lim = STD; o.ext = false; o.add = 0;
       const ratio = () => {
         o.p = pay(o.L, o.r, o.am, o.v); o.q = Math.max(o.r + .02, .0525); o.ps = pay(o.L, o.q, o.am, o.v);
-        o.gds = rental ? null : (o.ps + fixedCost) / (incQ / 12);
-        o.tds = (o.ps + fixedCost + debts) / (incQ / 12);
+        const q = qual(o.ps); o.gds = q.gds; o.tds = q.tds;
         o.okRatio = (o.gds === null || o.gds <= o.lim.g + E) && o.tds <= o.lim.t + E;
       };
       ratio();
@@ -108,8 +113,8 @@
     const best = [...O].sort((a, b) => b.ok - a.ok || (a.ok ? a.add - b.add : 0) || (b.ok ? b.total - a.total : a.why.length - b.why.length || a.tds - b.tds))[0], lim = best.lim;
     let switchExt = false;
     if (goal === 'renewal' && canExt && !best.okRatio) {
-      const x = pay(best.L, Math.max(best.r + G.FitRates.ext + .02, .0525), best.am, best.v) + fixedCost;
-      switchExt = (rental || x <= EXT.g * incQ / 12) && x + debts <= EXT.t * incQ / 12;
+      const q = qual(pay(best.L, Math.max(best.r + G.FitRates.ext + .02, .0525), best.am, best.v));
+      switchExt = (q.gds === null || q.gds <= EXT.g + E) && q.tds <= EXT.t + E;
     }
 
     // 5. 경로: A / alt / review(비율 초과) / stay(갱신, 기존 렌더 우선) / fix(구조 조건 미달)
@@ -117,7 +122,7 @@
     const route = stops.length ? 'fix' : goal === 'renewal' ? (badC || !best.okRatio ? 'stay' : 'A') : badC ? (altOk ? 'alt' : 'review') : O.some(o => o.okRatio) ? 'A' : altOk ? 'alt' : 'review';
 
     // 6. 시나리오: 계약금리로 실제 나가는 돈 (관리비와 임대료 전액)
-    const life = m('life'), base = best.p + tax / 12 + heat + strata + debts, S = [];
+    const life = m('life'), base = best.p + tax / 12 + heat + strata + debtsAll, S = [];
     const sc = (name, cost, inc, note) => { const s = { id: 'S' + S.length, n: name, cost, inc, ratio: inc > 0 ? cost / (inc / 12) : Infinity, note, gap: Math.max(0, cost - .44 * inc / 12) }; S.push(s); return s; };
     const earn = inc1 + inc2, two = inc1 > 0 && inc2 > 0, cut = two ? inc2 : earn * .4; let worst = null;
     sc(T('현재 조건'), base, incR, T('후보안, 계약금리'));
@@ -129,13 +134,13 @@
     }
     if (rent > 0) sc(T('이 집 임대료가 끊김'), base, incR - rent * 12, T('공실, 세입자 교체'));
     const old = buying ? 0 : n('curpay') || (goal === 'renewal' && n('currate') ? pay(n('bal'), n('currate') / 100, y, A.curtype === 'v') : 0);
-    const avail = Math.min(lim.t * incQ / 12 - debts, rental ? Infinity : lim.g * incQ / 12) - fixedCost;
-    const need = best.ps + fixedCost;
+    const avail = rental ? lim.t * incM - debts + rent * .8 - rCost : Math.min(lim.t * incM - debts, lim.g * incM) - fixedCost;
+    const need = rental ? best.ps + rCost - rent * .8 : best.ps + fixedCost;
     return {
-      A, m, goal, buying, rental, V, L, ltv, insured, ext30, borrowed, stops, assumed, tax, heat, strata, inc1, inc2, earn, rent, prent, incQ, incR, debts, card, payoff, lim, switchExt,
+      A, m, goal, buying, rental, V, L, ltv, insured, ext30, borrowed, stops, assumed, tax, heat, strata, inc1, inc2, earn, rent, prent, incQ, incR, debts, debtsAll, pcost, card, payoff, lim, switchExt,
       O, best, route, badC, altOk, H, tol, lv, w, S, base, worst, two, life,
       needFund: worst ? worst.gap * 12 : 0, old, delta: old ? best.p - old : null, maxL: best.ps > 0 ? Math.max(0, L * avail / best.ps) : 0,
-      minInc: Math.max((need + debts) / lim.t, rental ? 0 : need / lim.g) * 12,
+      minInc: Math.max(0, (Math.max(0, need) + debts) / lim.t, rental ? 0 : need / lim.g) * 12,
       hasLiq: given('liq'), liq: n('liq'), runway: given('liq') ? n('liq') / base : null,
       ltvDown: best.L / (V * .85), retire: +A.age + best.am > 65,
     };

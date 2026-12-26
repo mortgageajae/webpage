@@ -35,6 +35,10 @@
   }
 
   function headline(r) {
+    const [a, b] = headline0(r);
+    return r.rent > 0 || r.prent > 0 ? [a, (b ? b + ' ' : '') + T('임대 소득은 렌더마다 인정하는 비율과 방식(오프셋·소득 가산)이 달라 이 결과는 참고용입니다. 최대 대출 금액은 임대 서류를 보고 렌더별로 검토해야 정할 수 있습니다.')] : [a, b];
+  }
+  function headline0(r) {
     const b = r.best, m = r.lim.t - b.tds;
     if (r.route === 'fix') return [T`지금 조건으로는 먼저 바꿔야 할 것이 있습니다.`, r.stops.map(s => T`${s.t}. 방법: ${s.fix}.`).join(' ')];
     if (r.route === 'alt') return [T('지금은 Alt 렌더가 현실적인 선택입니다.'), (r.badC ? T('최근 신용 문제 때문에 A 렌더 승인이 어려울 수 있습니다. ') : T('A 렌더의 부채비율 한도를 넘지만, Alt는 GDS·TDS 60%까지 보는 곳이 있습니다. ')) + T('1~2년 짧은 텀으로 시작하고, 조건을 갖춰 A 렌더로 옮기는 계획이 필요합니다.')];
@@ -129,7 +133,7 @@
     if (r.goal === 'refinance') inRows.push([T('추가 금액'), $(+A.more), T('고객')]);
     if (r.inc1) inRows.push([T`본인 소득 (${OPT('it1', A.it1)})`, $(r.inc1), T('고객')]); if (r.inc2) inRows.push([T`공동 소득 (${OPT('it2', A.it2)})`, $(r.inc2), T('고객')]);
     if (r.rent) inRows.push([T('이 집 임대료'), $(r.rent) + T('/월'), T('고객')]); if (r.prent) inRows.push([T('다른 부동산 임대료'), $(r.prent) + T('/월'), T('고객')]);
-    inRows.push([T('부채와 다른 주거비'), $(r.debts) + T('/월'), T('계산')]); inRows.push([T('재산세'), $(r.tax) + T('/년'), A.tax ? T('고객') : T('추정')]);
+    inRows.push([T('부채와 다른 주거비'), $(r.debtsAll) + T('/월'), T('계산')]); inRows.push([T('재산세'), $(r.tax) + T('/년'), A.tax ? T('고객') : T('추정')]);
     if (r.strata) inRows.push([T('관리비'), $(r.strata) + T('/월'), A.strata ? T('고객') : T('추정')]); inRows.push([T('난방비'), $(r.heat) + T('/월'), T('추정')]); if (r.hasLiq) inRows.push([T('진행 후 남는 현금'), $(r.liq), T('고객')]);
     const top = sec(T('검토 결론'), `<p class="lead"><b>${h1}</b> ${h2}</p>${ref ? T('<p class="cap">아래 숫자는 A 렌더 기준 금리로 계산한 참고값입니다. Alt 금리는 이보다 높으며 상담에서 확인합니다.</p>') : ''}
 <div class="st"><div><small>${T`대출 금액`}</small><b>${$(b.L)}</b><em>LTV ${P(r.ltv)}${r.insured ? T(', 보험료 포함') : ''}</em></div><div><small>${T`월 납입금${ref ? T(' (참고)') : ''}`}</small><b>${$(b.p)}</b><em>${T`기준 금리 ${R2(b.r)}`}</em></div><div><small>${T`TDS (스트레스 금리)`}</small><b>${P(b.tds)}</b><em>${T`한도 ${P(r.lim.t)}`}</em></div><div><small>${T`여유자금`}</small><b>${r.hasLiq ? r.runway.toFixed(1) + T('개월') : OPT('cush', A.cush)}</b><em>${r.hasLiq ? T('주거·부채 비용 기준') : T('생활비 포함, 고객 답')}</em></div></div>
