@@ -48,6 +48,8 @@ def calculator_extras(meta, body):
 
 
 def build():
+    import build_rental_en  # 렌탈 계산기 영어판 JS (app-en.js, rules-en.js) 다시 생성
+    build_rental_en.main()
     made, pages = [], []
     for src in sorted(glob.glob(os.path.join(ROOT, 'src', '**', '*.html'), recursive=True)):
         text = open(src, encoding='utf-8').read()

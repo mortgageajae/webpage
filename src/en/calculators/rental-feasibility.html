@@ -1,0 +1,60 @@
+<!--meta {"out": "en/calculators/rental-feasibility/index.html", "lang": "en", "path": "/en/calculators/rental-feasibility/", "title": "BC Rental Property Feasibility Calculator | Mortgageajae", "description": "Cash flow, cap rate, DSCR and 5/10-year ROI for BC rentals. For 5+ units and new builds, compare conventional and CMHC-insured loan limits and equity.", "reviewed": "2027-01-01", "head": "<link rel=\"stylesheet\" href=\"/assets/css/rental-feasibility.css\">\n<script src=\"/assets/js/rental-feasibility/calc.js\" defer></script>\n<script src=\"/assets/js/rental-feasibility/rules-en.js\" defer></script>\n<script src=\"/assets/js/rental-feasibility/app-en.js\" defer></script>\n", "alternates": {"ko": "/kr/calculators/rental-feasibility/", "en": "/en/calculators/rental-feasibility/"}} -->
+<div id="rf">
+  <header class="hero">
+    <h1>BC Rental Property Feasibility Calculator</h1>
+    <p>From a condo or 1–4 unit rental to buying and renovating an existing 5+ unit building, or building a new rental. Results update as you change any value. For commercial deals, conventional bank financing, CMHC standard insurance and CMHC MLI Select are compared side by side.</p>
+  </header>
+  <noscript><p class="warn">Please turn on JavaScript to use this calculator.</p></noscript>
+
+  <div class="tabs" role="tablist" aria-label="Investment type">
+    <button class="tab" role="tab" id="rf-tab-res" aria-controls="rf-panel-res" aria-selected="true"><b>① Residential rental</b><span>Condo, townhouse, 1–4 units</span></button>
+    <button class="tab" role="tab" id="rf-tab-ex" aria-controls="rf-panel-ex" aria-selected="false"><b>② Existing building + renovation</b><span>Buy and renovate 5+ units</span></button>
+    <button class="tab" role="tab" id="rf-tab-nb" aria-controls="rf-panel-nb" aria-selected="false"><b>③ New rental building</b><span>5+ units, build-to-rent</span></button>
+  </div>
+
+  <section id="rf-panel-res" role="tabpanel" aria-labelledby="rf-tab-res">
+    <div class="presets" id="rf-presets-res"></div>
+    <div class="grid">
+      <div class="card"><h2>Inputs</h2><div class="in"><form id="rf-form-res" onsubmit="return false"></form></div></div>
+      <div class="card"><h2>Results</h2><div class="in" id="rf-out-res" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section id="rf-panel-ex" role="tabpanel" aria-labelledby="rf-tab-ex" hidden>
+    <a class="guide-link" href="/en/commercial-rental-guide/#existing"><span><b>New to this? How buying an existing rental building works</b><br><small>Review → due diligence → financing → closing → renovation → MLI refinance</small></span><span class="go">See the steps →</span></a>
+    <div class="presets" id="rf-presets-ex"></div>
+    <div class="grid">
+      <div class="card"><h2>Inputs</h2><div class="in"><form id="rf-form-ex" onsubmit="return false"></form></div></div>
+      <div class="card"><h2>Results</h2><div class="in" id="rf-out-ex" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section id="rf-panel-nb" role="tabpanel" aria-labelledby="rf-tab-nb" hidden>
+    <a class="guide-link" href="/en/commercial-rental-guide/#new"><span><b>New to this? How a new rental building gets built</b><br><small>Land → design and permits → construction loan → construction → lease-up → term loan</small></span><span class="go">See the steps →</span></a>
+    <div class="presets" id="rf-presets-nb"></div>
+    <div class="grid">
+      <div class="card"><h2>Inputs</h2><div class="in"><form id="rf-form-nb" onsubmit="return false"></form></div></div>
+      <div class="card"><h2>Results</h2><div class="in" id="rf-out-nb" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section class="rules card"><h2>BC rules investors should know</h2><div class="in">
+    <ul>
+      <li><b>Down payment:</b> at least 20% for investment (non-owner-occupied) properties. 2–4 unit rentals can use CMHC Income Property insurance (max LTV 80%); a single condo or house cannot be insured.</li>
+      <li><b>Stress test:</b> uninsured mortgages qualify at max(contract rate + 2%, 5.25%) (OSFI).</li>
+      <li><b>Property Transfer Tax:</b> first-time buyer and newly built home exemptions apply only to a home you live in, so not to investments. The first transfer of a newly built 4+ unit purpose-built rental in 2025–2030 is fully exempt from PTT (10-year rental covenant).</li>
+      <li><b>Speculation and Vacancy Tax:</b> from 2026, 1% for Canadian citizens and permanent residents, 3% for foreign owners. Exempt if rented to others under written agreements for at least 6 months of the year.</li>
+      <li><b>Short-term rentals:</b> since May 2024, in most communities over 10,000 people, short-term rentals are limited to your principal residence (plus one suite), and provincial registration is required from May 2025. Do not count Airbnb income for an investment condo.</li>
+      <li><b>Home Flipping Tax:</b> from 2025, 20% of the profit if sold within 365 days, declining to 0% at 730 days.</li>
+      <li><b>Rent increase limit:</b> existing tenants once a year, up to 2.3% in 2026 and 2.2% in 2027. Rent can be reset to market only when the tenant changes.</li>
+      <li><b>Tax on rental income:</b> net rental income (rent − interest, property tax, insurance, management, CCA, etc.) is taxed with your other income. Principal repayment is not an expense. Talk to an accountant about tax planning.</li>
+    </ul>
+    <p class="hint">Official sources checked (2026-12-22):</p>
+    <ul id="rf-sources" class="hint"></ul>
+  </div></section>
+
+  <div class="disc">
+    <p><b>Disclaimer.</b> This calculator provides estimates for information and preliminary feasibility review only. Actual loan approval, interest rates and insurance premiums depend on lender underwriting, appraisal, CMHC review and the BC Mortgage Services Act, and may differ. This is not tax or legal advice.</p>
+    <p lang="ko"><b>면책 안내.</b> 이 계산기는 정보 제공과 초기 타당성 검토를 위한 추정치입니다. 실제 대출 승인, 금리, 보험료는 렌더 언더라이팅, 감정평가, CMHC 심사와 BC주 Mortgage Services Act 규정에 따라 달라질 수 있습니다. 세금·법률 자문이 아닙니다.</p>
+  </div>
+</div>

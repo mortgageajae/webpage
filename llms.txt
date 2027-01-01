@@ -15,6 +15,8 @@
 - [Retirement planning](https://mortgageajae.ca/kr/calculators/retirement/)
 - [Reverse mortgage estimate](https://mortgageajae.ca/kr/calculators/reverse-mortgage/): estimated limit range by youngest owner's age, BC city tier, home type and value (based on a Nov 2026 review of major lenders' broker calculators); cash after payoff and costs; balance over 20 years
 - [Reverse mortgage guide by situation](https://mortgageajae.ca/kr/reverse-mortgage/): 8 retirement scenarios, comparison with HELOC, downsizing, selling and renting
+- [Rental property feasibility](https://mortgageajae.ca/kr/calculators/rental-feasibility/): condo and 1–4 unit rentals, existing 5+ unit buildings with renovation, and new build-to-rent; cash flow, DSCR, after-tax ROI/IRR, conventional vs CMHC standard vs CMHC MLI Select loan limits, net worth and liquidity checks
+- [5+ unit rental building process guide](https://mortgageajae.ca/kr/commercial-rental-guide/): step-by-step process for buying and renovating or building a rental building in BC
 
 ## English pages
 - [Home](https://mortgageajae.ca/en/) · [Calculators](https://mortgageajae.ca/en/#tools) — the same calculators in English (e.g. https://mortgageajae.ca/en/calculators/budget/)
